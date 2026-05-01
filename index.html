@@ -1,0 +1,418 @@
+<!--
+  ============================================================
+  IRON PEAK MEDIA — Streams Block for Squarespace
+  ------------------------------------------------------------
+  HOW TO USE:
+  1. In Squarespace: Edit page → Add Block → Code (</>)
+  2. Paste this ENTIRE file in
+  3. Make sure "Display Source" is OFF
+  4. Edit anything marked >>>EDIT<<< (descriptions and links)
+
+  HOW TO ADD COVER IMAGES:
+  1. In Squarespace: Pages → Not Linked → add a new page called "Assets"
+     (or use any existing image you've uploaded)
+  2. Upload your show artwork as image blocks on that page
+  3. Right-click each uploaded image → "Copy image address"
+  4. In this code, find each ">>>PASTE IMAGE URL HERE<<<"
+     and replace it with the copied URL
+  5. Until you add an image, each card shows a colored gradient
+     with the show's initials — so it still looks intentional
+  ============================================================
+-->
+
+<style>
+  /* All classes prefixed 'ipm-' to avoid clashing with Squarespace styles */
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  .ipm-wrap {
+    --ink: #0a0e1a;
+    --surface: #141a2c;
+    --surface-2: #1c2440;
+    --silver: #d4dae8;
+    --silver-bright: #ffffff;
+    --blue: #1e6bff;
+    --blue-bright: #4a8cff;
+    --blue-deep: #0a3d99;
+    --muted: #7c8aa8;
+    --line: rgba(212, 218, 232, 0.12);
+    --line-strong: rgba(212, 218, 232, 0.22);
+
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--silver);
+    background: var(--ink);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(30, 107, 255, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(74, 140, 255, 0.08) 0%, transparent 40%);
+    padding: 80px 24px;
+    margin: 0;
+    line-height: 1.6;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle mountain silhouette in the background */
+  .ipm-mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 220px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ipm-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- HERO ---------- */
+  .ipm-hero {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .ipm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin: 0 0 24px;
+  }
+  .ipm-eyebrow::before,
+  .ipm-eyebrow::after {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-bright));
+  }
+  .ipm-eyebrow::after {
+    background: linear-gradient(90deg, var(--blue-bright), transparent);
+  }
+  .ipm-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6.5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 auto 24px;
+    max-width: 820px;
+    color: var(--silver-bright);
+    text-transform: none;
+  }
+  .ipm-title em {
+    font-style: normal;
+    font-weight: 500;
+    background: linear-gradient(135deg, #4a8cff 0%, #d4dae8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ipm-lede {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ---------- SECTION HEAD ---------- */
+  .ipm-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ipm-section-head h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0;
+    color: var(--silver-bright);
+    letter-spacing: -0.01em;
+  }
+  .ipm-section-head .ipm-meta {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ---------- CARD GRID ---------- */
+  .ipm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 720px) {
+    .ipm-grid { grid-template-columns: 1fr; }
+  }
+
+  .ipm-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .ipm-card:hover {
+    transform: translateY(-4px);
+    background: var(--surface-2);
+    border-color: rgba(30, 107, 255, 0.5);
+    box-shadow:
+      0 24px 48px -16px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(30, 107, 255, 0.15),
+      0 0 60px -20px rgba(30, 107, 255, 0.4);
+  }
+  .ipm-card-body {
+    padding: 28px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  /* ---------- COVER ART ---------- */
+  .ipm-cover {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .ipm-cover-fallback {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+  }
+  /* Unique gradient per show — only visible until you add a real image */
+  .ipm-cover-broadcast { background-image: linear-gradient(135deg, #1e6bff 0%, #0a0e1a 100%); }
+  .ipm-cover-sports    { background-image: linear-gradient(135deg, #0a3d99 0%, #1e6bff 60%, #0a0e1a 100%); }
+  .ipm-cover-climb     { background-image: linear-gradient(135deg, #2a3247 0%, #d4dae8 100%); }
+  .ipm-cover-climb .ipm-cover-fallback { color: #0a0e1a; text-shadow: none; }
+  .ipm-cover-one       { background-image: linear-gradient(135deg, #4a8cff 0%, #ffffff 100%); }
+  .ipm-cover-one .ipm-cover-fallback { color: #0a0e1a; text-shadow: none; }
+
+  .ipm-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(30, 107, 255, 0.12);
+    color: var(--blue-bright);
+    margin-bottom: 18px;
+    border: 1px solid rgba(30, 107, 255, 0.25);
+  }
+  .ipm-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-bright);
+    box-shadow: 0 0 8px var(--blue-bright);
+  }
+
+  .ipm-card h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+    color: var(--silver-bright);
+  }
+  .ipm-card .ipm-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0 0 28px;
+    flex-grow: 1;
+  }
+
+  /* ---------- LISTEN BUTTONS ---------- */
+  .ipm-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .ipm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--silver);
+    padding: 9px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    background: transparent;
+  }
+  .ipm-btn:hover {
+    background: var(--silver-bright);
+    color: var(--ink);
+    border-color: var(--silver-bright);
+  }
+  .ipm-btn-primary {
+    background: var(--blue);
+    color: var(--silver-bright);
+    border-color: var(--blue);
+    font-weight: 600;
+    box-shadow: 0 4px 14px -4px rgba(30, 107, 255, 0.5);
+  }
+  .ipm-btn-primary:hover {
+    background: var(--blue-bright);
+    border-color: var(--blue-bright);
+    color: var(--silver-bright);
+    box-shadow: 0 6px 20px -4px rgba(74, 140, 255, 0.7);
+  }
+</style>
+
+<div class="ipm-wrap">
+
+  <!-- Subtle mountain silhouette decoration -->
+  <svg class="ipm-mountains" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ipm-peak-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#4a8cff" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,200 L0,140 L150,80 L260,130 L380,40 L520,110 L640,60 L780,120 L920,50 L1060,110 L1200,80 L1200,200 Z" fill="url(#ipm-peak-grad)"/>
+  </svg>
+
+  <div class="ipm-inner">
+
+    <!-- ============ HERO ============ -->
+    <div class="ipm-hero">
+      <p class="ipm-eyebrow">Iron Peak Media</p>
+      <h1 class="ipm-title">
+        Faith, sports &amp; business — <em>all in one place.</em>
+      </h1>
+      <p class="ipm-lede">
+        Choose your stream below. From Rebel game-day coverage to conversations on
+        leadership and faith, there's something here worth tuning in for.
+      </p>
+    </div>
+
+    <!-- ============ STREAMS ============ -->
+    <div class="ipm-section-head">
+      <h2>Choose your stream</h2>
+      <span class="ipm-meta">4 Shows</span>
+    </div>
+
+    <div class="ipm-grid">
+
+      <!-- Rebel Sports Broadcast -->
+      <article class="ipm-card">
+        <div class="ipm-cover ipm-cover-broadcast" style="background-image: url('>>>PASTE IMAGE URL HERE<<<');">
+          <span class="ipm-cover-fallback">RSB</span>
+        </div>
+        <div class="ipm-card-body">
+          <span class="ipm-tag"><span class="ipm-tag-dot"></span>Live Broadcast</span>
+          <h3>Rebel Sports Broadcast</h3>
+          <p class="ipm-desc">
+            >>>EDIT<<< Live coverage of Rebel football, basketball, and more —
+            play-by-play, post-game wrap-ups, and student-led commentary.
+          </p>
+          <div class="ipm-links">
+            <a href="#" class="ipm-btn ipm-btn-primary">▶ Watch Live</a>
+            <a href="#" class="ipm-btn">YouTube</a>
+            <a href="#" class="ipm-btn">Schedule</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rebel Sports Podcast -->
+      <article class="ipm-card">
+        <div class="ipm-cover ipm-cover-sports" style="background-image: url('>>>PASTE IMAGE URL HERE<<<');">
+          <span class="ipm-cover-fallback">RSP</span>
+        </div>
+        <div class="ipm-card-body">
+          <span class="ipm-tag"><span class="ipm-tag-dot"></span>Sports Podcast</span>
+          <h3>Rebel Sports Podcast</h3>
+          <p class="ipm-desc">
+            >>>EDIT<<< Weekly breakdowns, player interviews, and the stories behind
+            the season — hosted by Rebel students who live and breathe the game.
+          </p>
+          <div class="ipm-links">
+            <a href="#" class="ipm-btn ipm-btn-primary">Listen</a>
+            <a href="#" class="ipm-btn">Spotify</a>
+            <a href="#" class="ipm-btn">Apple Podcasts</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Climb Podcast -->
+      <article class="ipm-card">
+        <div class="ipm-cover ipm-cover-climb" style="background-image: url('>>>PASTE IMAGE URL HERE<<<');">
+          <span class="ipm-cover-fallback">TC</span>
+        </div>
+        <div class="ipm-card-body">
+          <span class="ipm-tag"><span class="ipm-tag-dot"></span>Business</span>
+          <h3>The Climb Podcast</h3>
+          <p class="ipm-desc">
+            >>>EDIT<<< Real conversations with entrepreneurs, leaders, and risk-takers
+            about the long, often messy work of building something that lasts.
+          </p>
+          <div class="ipm-links">
+            <a href="#" class="ipm-btn ipm-btn-primary">Listen</a>
+            <a href="#" class="ipm-btn">Spotify</a>
+            <a href="#" class="ipm-btn">Apple Podcasts</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- The One Podcast -->
+      <article class="ipm-card">
+        <div class="ipm-cover ipm-cover-one" style="background-image: url('>>>PASTE IMAGE URL HERE<<<');">
+          <span class="ipm-cover-fallback">T1</span>
+        </div>
+        <div class="ipm-card-body">
+          <span class="ipm-tag"><span class="ipm-tag-dot"></span>Faith</span>
+          <h3>The One Podcast</h3>
+          <p class="ipm-desc">
+            >>>EDIT<<< Honest conversations on faith, doubt, scripture, and what it
+            looks like to follow Christ in everyday life.
+          </p>
+          <div class="ipm-links">
+            <a href="#" class="ipm-btn ipm-btn-primary">Listen</a>
+            <a href="#" class="ipm-btn">Spotify</a>
+            <a href="#" class="ipm-btn">Apple Podcasts</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
